@@ -1,31 +1,28 @@
-# Compact Scrum board and Delivery map — 1.6.338
+# Real Memory AI Agent media
 
-## Real Memory AI Agent 1.6.606
+Version 1.6.725. [Release guide](https://ddkits.github.io/Ollama-VScode-Free-Agent/wiki/releases.html) · [Changelog](CHANGELOG.md) · [CLI on npm](https://www.npmjs.com/package/@reallexi/rmai) · [CLI guide](cli/README.md) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ReallexiLLC.real-memory-ai-agent) · [Downloads](https://github.com/ddkits/Reallexi-Public-media-and-files/releases)
 
-Install or update the standalone terminal client from npm:
+## What is new in 1.6.7xx
 
-```sh
-npm install --global @reallexi/rmai@1.6.606
-rmai --version
-```
+- **Planner sees file names only.** The planner writes tickets from the folder listing. Each agent reads the files it needs when it takes its ticket.
+- **`.rmignore`.** A `.rmignore` file in the project folder (`.gitignore` syntax) keeps files and folders away from RM AI agents and the CLI. They are never read, listed, searched or written, and commands that name them are refused.
+- **Private by default.** Installed packages, build output, caches, lockfiles, logs and editor or AI-tool session folders are never shared with a model, and session folders are not named in listings.
+- **One board per workspace.** A new request starts a new project on the Scrum / Agile board and closes the earlier ones; their Done tickets stay visible. "Continue" resumes the same project. The board opens on **All projects**.
+- **Adaptive harness that learns from outcomes.** When enabled, the harness adds short guidance to each model call. It saves only verified outcomes for this project: a failed check followed by the fix that made it pass, and the checks that passed. Requests and model replies are never saved. See them in the board's **Harness** tab.
 
-In VS Code, Continue restores the saved Scrum roadmap. Focused Ollama Writer retries can use a separate advisory diagnosis when output repeats. Cancel keeps chat controls unavailable until the owned operation finishes stopping. Owned checks determine when tickets close.
+## VS Code connected delivery wall
 
-[Release notes and downloads](https://github.com/ddkits/Reallexi-Public-media-and-files/releases/tag/rmai-v1.6.606) · [Public release guide](https://ddkits.github.io/Ollama-VScode-Free-Agent/wiki/releases.html)
+Open **RM AI Agent: Scrum / Agile Board → Delivery map** to follow recorded feature, request, task and subtask links. Ticket colors show their current stage. Red links identify blocked prerequisites, amber links show unfinished prerequisites, and green animated links identify active work. Select a ticket to inspect prerequisites, the work it blocks, design notes, files and evidence. Drag the background to pan, change zoom, or use **Fit wall**. Long request text, epics and agent lists stay collapsed until you open details. The page scrolls, and the Kanban board scrolls vertically and horizontally and preserves its position during refreshes.
 
+A Scrum ticket reaches Done when its assigned work passes its own checks. Open the ticket to see the command and result. Project completion also requires the final validation and acceptance review.
 
-Tickets now take priority over project context. Long request text, epics and repair history are collapsed under **Project details & epics**. The map keeps assigned agents, its repeated description and detailed counts under **Map details & agents**. Filters stay on one compact row; the page, ticket wall and map support scrolling. Pan, zoom and Fit wall remain available.
+## Local llama.cpp model selection
 
-![Compact desktop delivery map](https://raw.githubusercontent.com/ddkits/Reallexi-Public-media-and-files/main/realmemory/releases/1.6.338/after-map-1440.png)
+In the VS Code extension, the selected llama.cpp model identifier is now carried consistently into context preparation, server setup, and the OpenAI-compatible chat request. The extension no longer substitutes the generic `local-model` placeholder when a model is selected. Choose a model that corresponds to the model loaded or exposed by your llama.cpp server; server-side model-name compatibility still depends on that server configuration.
 
-![Compact mobile delivery map](https://raw.githubusercontent.com/ddkits/Reallexi-Public-media-and-files/main/realmemory/releases/1.6.338/after-map-390.png)
+![Connected delivery wall with active and blocked dependencies](https://raw.githubusercontent.com/ddkits/Reallexi-Public-media-and-files/main/realmemory/releases/1.6.338/after-map-1440.png)
 
-The same long sample prompt, eleven epics, recorded dependencies, route, theme and viewport were used before and after. At 390 × 844, the map viewport starts at about 243 px after the change, compared with 934 px before it. The board starts at about 158 px instead of 394 px. Hidden context remains available by opening details. These are real Chromium renders of production VS Code webview HTML with sample data and an isolated host adapter; they do not prove a live model run or installed-host completion.
+![Mobile delivery wall](https://raw.githubusercontent.com/ddkits/Reallexi-Public-media-and-files/main/realmemory/releases/1.6.338/after-map-390.png)
 
-[Before/after measurements and image hashes](visual-proof.json) · [Earlier connected-wall, blocker and runtime verification](../1.6.337/README.md).
+These are actual Chromium renders of the VS Code webview with explicitly labelled sample project data. They demonstrate UI behavior, not a live model run or completed customer project. This map is a VS Code feature; browser and CLI interfaces retain their own views. [Screenshots, before/after evidence and verification notes](https://github.com/ddkits/Reallexi-Public-media-and-files/blob/main/realmemory/releases/1.6.338/README.md).
 
-Fully delivered development tickets can reach Done independently of final testing. Feature acceptance and project completion still require validation evidence. This map is a VS Code feature; browser and CLI surfaces keep their own interfaces.
-
-Verification: 118 focused UI/board checks, 57 packaged checks and 47 artifact checks pass; TypeScript checks pass. Installed-host acceptance and the original model run remain separate.
-
-![Compact blocker notes with the short sample project](https://raw.githubusercontent.com/ddkits/Reallexi-Public-media-and-files/main/realmemory/releases/1.6.338/after-map-blockers-1440.png)

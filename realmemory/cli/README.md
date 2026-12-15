@@ -1,6 +1,16 @@
 # rmai CLI
 
-The standalone Real Memory AI Agent command-line client runs independently of the VS Code, Chrome, and Edge extensions. Run `rmai --version` to check the installed version. Find version 1.6.606 in the [public release notes and downloads](https://github.com/ddkits/Reallexi-Public-media-and-files/releases/tag/rmai-v1.6.606).
+The standalone Real Memory AI Agent command-line client runs independently of the VS Code, Chrome, and Edge extensions. Run `rmai --version` to check the installed version. See the [public release notes and downloads](https://github.com/ddkits/Reallexi-Public-media-and-files/releases) for published artifacts.
+
+## Release 1.6.725
+
+Auto asks the connected model to work directly or plan the request first. Direct Model and One Model use the selected model without a plan. In Planner + Coder, the Planner writes the steps and the Coder works them.
+
+**Files the model can see.** Only your project files reach a model. Installed packages, build output, caches, lockfiles, logs and editor or AI-tool session folders (`.sessions`, `.history`, `.claude`, `.cursor` and similar) stay private, and session folders are not even named in listings. Secrets such as `.env` are never shared.
+
+**`.rmignore`.** Put a `.rmignore` file in the project folder to keep anything else away from the model. It uses `.gitignore` syntax (`notes/`, `*.secret.md`, `/src/internal/**`, `config/*` with `!config/public.json`). Matching paths are never read, listed, searched or written by `rmai`, and the `.rmignore` file itself is hidden. Edits apply immediately. Git and your own shell are not affected.
+
+[What's new](https://github.com/ddkits/Reallexi-Public-media-and-files/blob/main/realmemory/CHANGELOG.md) · [VS Code extension](https://marketplace.visualstudio.com/items?itemName=ReallexiLLC.real-memory-ai-agent) · [Downloads](https://github.com/ddkits/Reallexi-Public-media-and-files/releases)
 
 ![rmai chat session](https://raw.githubusercontent.com/ddkits/Reallexi-Public-media-and-files/main/realmemory/cli/rmai-cli-chat.png)
 
@@ -21,6 +31,7 @@ The standalone CLI has its own terminal commands and settings. The VS Code Deliv
 npm install --global @reallexi/rmai
 rmai --version
 rmai --help
+rmai ui
 ```
 
 You can also install a downloaded package artifact directly:
@@ -31,6 +42,8 @@ rmai --version
 ```
 
 Node.js 18 or newer is required. The package is a self-contained JavaScript CLI with no required runtime npm dependencies.
+
+npm installs the native terminal UI as an optional package for Windows, macOS, or Linux on x64 and ARM64. Run `rmai ui` to open it, then press Tab for settings. [CLI on npm](https://www.npmjs.com/package/@reallexi/rmai)
 
 ### npm 12 security defaults
 
